@@ -52,7 +52,13 @@ end
 </Lua>
 
 <DFrame x:Class="Frame" SetPos="5,5" SetSize="300,300" SetTitle="Test panel" SetVisible="True" SetDraggable="False" ShowCloseButton="True" Center="" MakePopup="" Paint="FramePaint(sender,width,height)">
-    <DTextEntry x:Class="NameEntry" SetText="Your Name" SetPos="25,50" SetSize="75,85" DoClick="print('I was clicked!')"/>
+    <DTextEntry x:Class="NameEntry" SetText="Your Name" SetPos="25,50" SetSize="75,85"/>
+	<Lua>
+	-- This is the only way to handle custom functions. Inline code is only for DButton
+	NameEntry.OnEnter = function(s)
+		print(s:GetText())
+	end
+	</Lua>
 </DFrame>
 ```
 
@@ -71,20 +77,21 @@ end
 
 <DFrame x:Class="Frame" SetPos="5,5" SetSize="300,300" SetTitle="Test panel" SetVisible="True" SetDraggable="False" ShowCloseButton="True" Center="" MakePopup="" Paint="FramePaint(sender,width,height)">
     <DColorMixer x:Class="ColorPicker" SetPos="50,50" SetSize="200,200" SetPalette="True" SetAlphaBar="True" SetWangs="True" SetColor="#FFFFFF" />
-    <Lua>
-    local ConfirmColorClick = function()
-	ChosenColor = ColorPicker:GetColor()
-			
-	PrintTable(ChosenColor) 
-	--[[ Prints:
-	r = 255 
-	g = 255 
-	b = 255
-	a = 255
-	]]
+    <DButton x:Class="ConfirmColor" SetText="I want this color" SetSize="90,30" SetPos="100,260"/>
+	<!-- Attach a callback refering by x:Class is recommended way to handle user input from Button, TextEntry, etc. -->
+	<Lua>
+    ConfirmColor.DoClick = function()
+		ChosenColor = ColorPicker:GetColor()
+				
+		PrintTable(ChosenColor) 
+		--[[ Prints:
+		r = 255 
+		g = 255 
+		b = 255
+		a = 255
+		]]
     end
     </Lua>
-    <DButton x:Class="ConfirmColor" SetText="I want this color" SetSize="90,30" SetPos="100,260" DoClick="ConfirmColorClick(sender)"/>
 </DFrame>
 ```
 
