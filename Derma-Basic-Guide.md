@@ -54,7 +54,7 @@ end
 <DFrame x:Class="Frame" SetPos="5,5" SetSize="300,300" SetTitle="Test panel" SetVisible="True" SetDraggable="False" ShowCloseButton="True" Center="" MakePopup="" Paint="FramePaint(sender,width,height)">
     <DTextEntry x:Class="NameEntry" SetText="Your Name" SetPos="25,50" SetSize="75,85"/>
 	<Lua>
-	-- This is the only way to handle custom functions. Inline code is only for DoClick
+	-- This is the only way to handle custom functions. Inline code is only for DoClick and Paint
 	NameEntry.OnEnter = function(s)
 		print(s:GetText())
 	end
