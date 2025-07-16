@@ -11,10 +11,10 @@ You can use attributes to define custom properties for vgui elements. To define 
 - Some enums (``DOCK`` enum in any registers)
 - Data, separated by comma (``SetPos="1,2"``, for example)
 
-Panel variables, tables and functions **aren't supported**. Call them in lua block instead.
+Panel variables, tables and most functions **aren't supported**. Call them in lua block instead.
 Also, I'm working on adding "raw" strings to ignore type checks for some values.
 
-## What tags are supported?
+## What atrributes are supported?
 - x:Class - that's only one required attribute. It's used to define a component name and refer to it.
 
 Example:
@@ -26,4 +26,6 @@ Returns
 local CoolButton = vgui.Create("DButton")
 ```
 
+- DoClick - You should call it like ``DoClick="<functionName>(sender)"``
+- Paint - You should call it like ``Paint="<functionName>(sender,width,height)"``
 - Most of Derma functions - well, I cannot guarantee that all attributes are working well, if you found one that doesn't work - write in issues.
