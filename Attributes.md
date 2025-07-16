@@ -11,7 +11,8 @@ You can use attributes to define custom properties for vgui elements. To define 
 - Some enums (``DOCK`` enum in any registers)
 - Data, separated by comma (``SetPos="1,2"``, for example)
 
-Panel variables, tables and most functions **aren't supported**. Call them in lua block instead.
+> [!CAUTION]
+> Panel variables, tables and most functions **aren't supported**. Call them in lua block instead.
 Also, I'm working on adding "raw" strings to ignore type checks for some values.
 
 ## What atrributes are supported?
